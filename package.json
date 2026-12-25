@@ -1,0 +1,24 @@
+{
+  "name": "naruto-tcg",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Unofficial NARUTO CARD GAME desktop simulator",
+  "workspaces": [
+    "packages/core",
+    "packages/scripts",
+    "packages/data",
+    "apps/desktop"
+  ],
+  "scripts": {
+    "test": "npm run test -w @naruto/core",
+    "dev": "npm run dev -w @naruto/desktop",
+    "build": "npm run build -w @naruto/desktop",
+    "build:web": "npm run build:web -w @naruto/desktop",
+    "tauri": "npm run tauri -w @naruto/desktop",
+    "tauri:build": "npm run tauri -w @naruto/desktop -- build && node scripts/copy-installer.mjs"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "esbuild@0.25.12": true
+  }
+}

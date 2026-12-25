@@ -1,0 +1,22 @@
+{
+  "name": "@naruto/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "test": "tsx --test src/engine.test.ts src/ai.test.ts src/decks.test.ts src/deckbuild.test.ts"
+  },
+  "dependencies": {
+    "@naruto/data": "*",
+    "@naruto/scripts": "*"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

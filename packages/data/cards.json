@@ -1,0 +1,535 @@
+{
+  "source": {
+    "cardList": "https://rugiacreation.com/naruto/search?Name=HK",
+    "translation": "rugiacreation.com 港譯",
+    "images": "https://rugiacreation.com/naruto/cardlist/",
+    "copyright": "Card names and images copyright BANDAI CO.,LTD. Unofficial non-commercial fan simulator.",
+    "promoImages": "https://www.naruto-cardgame.com/images/welcome/card/jp/",
+    "promoNote": "P-001..P-004 使用官方宣傳卡圖（naruto-cardgame.com welcome/card/jp），效果文無法辨識故不虛構，統一標示為效果未收錄。"
+  },
+  "cards": [
+    {
+      "id": "C-001",
+      "name": "卓羅卡",
+      "type": "chakra",
+      "text": "使用卓羅時，將此卡翻至背面向上。",
+      "image": "cards/C-001.webp"
+    },
+    {
+      "id": "C-002",
+      "name": "卓羅卡",
+      "type": "chakra",
+      "text": "使用卓羅時，將此卡翻至背面向上。",
+      "image": "cards/C-002.webp"
+    },
+    {
+      "id": "C-003",
+      "name": "卓羅卡",
+      "type": "chakra",
+      "text": "使用卓羅時，將此卡翻至背面向上。",
+      "image": "cards/C-003.webp"
+    },
+    {
+      "id": "C-004",
+      "name": "卓羅卡",
+      "type": "chakra",
+      "text": "使用卓羅時，將此卡翻至背面向上。",
+      "image": "cards/C-004.webp"
+    },
+    {
+      "id": "C-005",
+      "name": "卓羅卡",
+      "type": "chakra",
+      "text": "使用卓羅時，將此卡翻至背面向上。",
+      "image": "cards/C-005.webp"
+    },
+    {
+      "id": "CP-001",
+      "name": "卓羅卡",
+      "type": "chakra",
+      "text": "使用卓羅時，將此卡翻至背面向上。",
+      "image": "cards/CP-001.webp"
+    },
+    {
+      "id": "S-001",
+      "name": "登場卡",
+      "type": "summon",
+      "text": "將此卡休息，可以讓角色卡登場。",
+      "image": "cards/S-001.webp"
+    },
+    {
+      "id": "SP-001",
+      "name": "登場卡",
+      "type": "summon",
+      "text": "將此卡休息，可以讓角色卡登場。",
+      "image": "cards/SP-001.webp"
+    },
+    {
+      "id": "N-001",
+      "name": "渦卷鳴門",
+      "type": "leader",
+      "rarity": "L",
+      "colors": [
+        "風"
+      ],
+      "traits": [
+        "風",
+        "人柱力",
+        "木之葉隱村",
+        "第七班"
+      ],
+      "dmg": 1,
+      "pow": 3,
+      "life": 15,
+      "text": "【主起動】將自己１張卓羅翻至背面向上，並且選擇１張角色：被選擇的卡，本回合中，POW+3。\n【回復】第２回合之後，將此角色休息，並且將自己全部卓羅翻至正面向上。",
+      "image": "cards/N-001.webp"
+    },
+    {
+      "id": "N-012",
+      "name": "內輪佐助",
+      "type": "leader",
+      "rarity": "L",
+      "colors": [
+        "火",
+        "雷"
+      ],
+      "traits": [
+        "火",
+        "雷",
+        "內輪一族",
+        "鷹"
+      ],
+      "dmg": 1,
+      "pow": 3,
+      "life": 15,
+      "text": "【主起動】【回合１次】抽１張卡，然後將自己１張手牌放置到牌庫上面。\n【回復】第２回合之後，將此角色休息，並且將自己全部卓羅翻至正面向上。",
+      "image": "cards/N-012.webp"
+    },
+    {
+      "id": "ST01-001",
+      "name": "渦卷鳴門",
+      "type": "leader",
+      "rarity": "L",
+      "colors": [
+        "風"
+      ],
+      "traits": [
+        "風",
+        "木之葉隱村",
+        "第七班",
+        "人柱力"
+      ],
+      "dmg": 1,
+      "pow": 3,
+      "life": 20,
+      "text": "【主起動】【回合１次】將自己１張卓羅翻至背面向上，並且選擇１張角色：被選擇的卡，本回合中，POW+3。\n【回復】第２回合之後，將此角色休息，並且將自己全部卓羅翻至正面向上。",
+      "image": "cards/ST01-001.webp"
+    },
+    {
+      "id": "ST02-001",
+      "name": "內輪佐助",
+      "type": "leader",
+      "rarity": "L",
+      "colors": [
+        "火",
+        "雷"
+      ],
+      "traits": [
+        "火",
+        "雷",
+        "叛忍"
+      ],
+      "dmg": 1,
+      "pow": 3,
+      "life": 20,
+      "text": "【主起動】【回合１次】將自己１張卓羅翻至背面向上：抽１張卡，然後將１張手牌除外。\n【回復】第２回合之後，將此角色休息，並且將自己全部卓羅翻至正面向上。",
+      "image": "cards/ST02-001.webp"
+    },
+    {
+      "id": "ST03-001",
+      "name": "我愛羅",
+      "type": "leader",
+      "rarity": "L",
+      "colors": [
+        "風",
+        "土"
+      ],
+      "traits": [
+        "風",
+        "土",
+        "砂隱村",
+        "五影"
+      ],
+      "dmg": 1,
+      "pow": 3,
+      "life": 20,
+      "text": "【主起動】【回合１次】將自己１張卓羅翻至背面向上：自己的角色是１張或以下的情況下，自己的登場卡被激活。\n【回復】第２回合之後，將此角色休息，並且將自己全部卓羅翻至正面向上。",
+      "image": "cards/ST03-001.webp"
+    },
+    {
+      "id": "K-039",
+      "name": "畑鹿驚",
+      "type": "character",
+      "colors": [
+        "雷"
+      ],
+      "traits": [
+        "雷",
+        "木之葉隱村",
+        "第七班"
+      ],
+      "dmg": 1,
+      "pow": 7,
+      "hp": 4,
+      "supportCost": 1,
+      "text": "【支援】雷切\n【Support Activated】無效該卡。然後自己減少２點生命。",
+      "image": "cards/K-039.webp"
+    },
+    {
+      "id": "N-004",
+      "name": "渦卷鳴門",
+      "type": "character",
+      "rarity": "R",
+      "colors": [
+        "特"
+      ],
+      "traits": [
+        "特",
+        "人柱力",
+        "木之葉隱村",
+        "第七班"
+      ],
+      "dmg": 1,
+      "pow": 5,
+      "hp": 4,
+      "supportCost": 2,
+      "text": "【支援】螺旋丸\n【自己主階段】全部角色被消滅。",
+      "image": "cards/N-004.webp"
+    },
+    {
+      "id": "N-005",
+      "name": "蝦蟆文太",
+      "type": "ex",
+      "rarity": "C",
+      "colors": [
+        "水"
+      ],
+      "traits": [
+        "水",
+        "蝦蟆",
+        "妙木山"
+      ],
+      "dmg": 2,
+      "pow": 10,
+      "hp": 8,
+      "text": "此卡不能正常打出。\n【登場條件】將自己１張POW10或以上的角色放置到棄牌區。\n【登場時】從自己棄牌區選擇１張EX角色以外的「渦卷鳴門」或「自來也」或「波風皆人」登場。",
+      "image": "cards/N-005.webp"
+    },
+    {
+      "id": "N-006",
+      "name": "自來也",
+      "type": "character",
+      "rarity": "SR",
+      "colors": [
+        "火"
+      ],
+      "traits": [
+        "火",
+        "傳說三忍",
+        "木之葉忍村"
+      ],
+      "dmg": 1,
+      "pow": 7,
+      "hp": 4,
+      "supportCost": 2,
+      "text": "【支援】火遁．炎彈\n【對手攻擊中】選擇最多２張休息狀態的角色：被選擇的卡被消滅。",
+      "image": "cards/N-006.webp"
+    },
+    {
+      "id": "N-007",
+      "name": "波風皆人",
+      "type": "character",
+      "rarity": "SR",
+      "colors": [
+        "風",
+        "雷"
+      ],
+      "traits": [
+        "風",
+        "雷",
+        "五影",
+        "木之葉隱村"
+      ],
+      "dmg": 2,
+      "pow": 8,
+      "hp": 8,
+      "text": "【自己回合】此角色是POW10或以上的情況下，此角色獲得【疾走】（此卡在登場回合可進行攻擊）。",
+      "image": "cards/N-007.webp"
+    },
+    {
+      "id": "N-008",
+      "name": "奈良鹿丸",
+      "type": "character",
+      "rarity": "C",
+      "colors": [
+        "特"
+      ],
+      "traits": [
+        "特",
+        "木之葉隱村",
+        "第十班"
+      ],
+      "dmg": 1,
+      "pow": 6,
+      "hp": 4,
+      "supportCost": 1,
+      "text": "【支援】影子模仿術\n【對手攻擊中】將此卡登場，並且中止該攻擊。",
+      "image": "cards/N-008.webp"
+    },
+    {
+      "id": "N-010",
+      "name": "香燐",
+      "type": "character",
+      "colors": [
+        "特"
+      ],
+      "traits": [
+        "特",
+        "鷹"
+      ],
+      "dmg": 1,
+      "pow": 4,
+      "hp": 6,
+      "supportCost": 1,
+      "text": "【支援】快點咬我！\n【對手攻擊中】將此卡登場，並且回復２點生命。",
+      "image": "cards/N-010.webp"
+    },
+    {
+      "id": "N-011",
+      "name": "山中伊諾",
+      "type": "character",
+      "rarity": "C",
+      "colors": [
+        "特"
+      ],
+      "traits": [
+        "特",
+        "木",
+        "木之葉隱村",
+        "第十班"
+      ],
+      "dmg": 2,
+      "pow": 5,
+      "hp": 8,
+      "text": "【主起動】【回合１次】自己擁有「奈良鹿丸」的情況下，自己全部「山中伊諾」「奈良鹿丸」，本回合中，獲得【疾走】，並且POW+5/DMG+1。（本測試版簡化：原卡另需「秋道長治」，卡池未收錄）",
+      "image": "cards/N-011.webp"
+    },
+    {
+      "id": "N-013",
+      "name": "內輪鼬太知",
+      "type": "character",
+      "rarity": "SR",
+      "colors": [
+        "火"
+      ],
+      "traits": [
+        "火",
+        "幻",
+        "內輪一族",
+        "曉"
+      ],
+      "dmg": 2,
+      "pow": 8,
+      "hp": 8,
+      "text": "【登場時】選擇１張領袖或角色：公開自己牌庫最上面的卡，被公開的卡是特徵《內輪一族》的情況下，被選擇的卡在對手下回合中不能攻擊。",
+      "image": "cards/N-013.webp"
+    },
+    {
+      "id": "N-014",
+      "name": "內輪佐助",
+      "type": "ex",
+      "rarity": "SR",
+      "colors": [
+        "火",
+        "雷"
+      ],
+      "traits": [
+        "火",
+        "雷",
+        "內輪一族",
+        "鷹"
+      ],
+      "dmg": 3,
+      "pow": 10,
+      "hp": 11,
+      "text": "此卡不能正常打出。\n【登場條件】將自己１張角色及１張特徵《鷹》的角色放置到棄牌區。\n【疾走】\n【登場時】選擇１張角色：被選擇的卡被消滅。",
+      "image": "cards/N-014.webp"
+    },
+    {
+      "id": "N-015",
+      "name": "內輪佐助",
+      "type": "character",
+      "rarity": "R",
+      "colors": [
+        "雷"
+      ],
+      "traits": [
+        "雷",
+        "內輪一族"
+      ],
+      "dmg": 1,
+      "pow": 4,
+      "hp": 5,
+      "supportCost": 2,
+      "text": "【支援】千鳥\n【自己主階段】全部角色被消滅。",
+      "image": "cards/N-015.webp"
+    },
+    {
+      "id": "N-016",
+      "name": "內輪止水",
+      "type": "character",
+      "rarity": "R",
+      "colors": [
+        "幻"
+      ],
+      "traits": [
+        "幻",
+        "內輪一族",
+        "木之葉隱村"
+      ],
+      "dmg": 1,
+      "pow": 5,
+      "hp": 6,
+      "supportCost": 1,
+      "text": "【支援】別天神\n【Support Activated】無效該卡。然後自己下回合結束為止，你不能將你的卓羅翻至正面向上。",
+      "image": "cards/N-016.webp"
+    },
+    {
+      "id": "N-019",
+      "name": "重吾",
+      "type": "character",
+      "rarity": "C",
+      "colors": [
+        "特"
+      ],
+      "traits": [
+        "特",
+        "鷹"
+      ],
+      "dmg": 2,
+      "pow": 9,
+      "hp": 7,
+      "text": "【攻擊時】從自己牌庫上面翻開１張卡，如果被翻開的是EX角色以外的「內輪佐助」或特徵《鷹》，將其登場。",
+      "image": "cards/N-019.webp"
+    },
+    {
+      "id": "N-021",
+      "name": "鬼燈水月",
+      "type": "character",
+      "rarity": "C",
+      "colors": [
+        "水"
+      ],
+      "traits": [
+        "水",
+        "鷹"
+      ],
+      "dmg": 1,
+      "pow": 5,
+      "hp": 5,
+      "supportCost": 1,
+      "text": "【支援】水化\n【快速】選擇１張角色：將此卡登場，並且本回合中，被選擇的卡不會受到對手的支援效果影響。",
+      "image": "cards/N-021.webp"
+    },
+    {
+      "id": "N-022",
+      "name": "萬蛇",
+      "type": "ex",
+      "rarity": "R",
+      "colors": [
+        "特"
+      ],
+      "traits": [
+        "特",
+        "蛇"
+      ],
+      "dmg": 2,
+      "pow": 8,
+      "hp": 10,
+      "text": "此卡不能正常打出。\n【登場條件】將自己１張角色放置到棄牌區。\n【登場時】從自己牌庫上面翻開１張卡，如果被翻開的不是EX角色，將其登場。",
+      "image": "cards/N-022.webp"
+    },
+    {
+      "id": "P-001",
+      "name": "大蛇丸",
+      "type": "character",
+      "rarity": "P",
+      "colors": [
+        "特"
+      ],
+      "traits": [
+        "特",
+        "雨隱村"
+      ],
+      "dmg": 3,
+      "pow": 6,
+      "hp": 6,
+      "text": "【效果未收錄】官方宣傳卡圖未提供可辨識的效果文，本測試版作為無效果角色使用。",
+      "image": "cards/P-001.webp"
+    },
+    {
+      "id": "P-002",
+      "name": "內輪佐助",
+      "type": "character",
+      "rarity": "P",
+      "colors": [
+        "特"
+      ],
+      "traits": [
+        "特",
+        "木之葉隱村"
+      ],
+      "dmg": 3,
+      "pow": 6,
+      "hp": 6,
+      "text": "【效果未收錄】官方宣傳卡圖未提供可辨識的效果文，本測試版作為無效果角色使用。",
+      "image": "cards/P-002.webp"
+    },
+    {
+      "id": "P-003",
+      "name": "渦卷鳴門",
+      "type": "character",
+      "rarity": "P",
+      "colors": [
+        "特"
+      ],
+      "traits": [
+        "特",
+        "木之葉隱村"
+      ],
+      "dmg": 3,
+      "pow": 6,
+      "hp": 6,
+      "text": "【效果未收錄】官方宣傳卡圖未提供可辨識的效果文，本測試版作為無效果角色使用。",
+      "image": "cards/P-003.webp"
+    },
+    {
+      "id": "P-004",
+      "name": "自來也",
+      "type": "character",
+      "rarity": "P",
+      "colors": [
+        "特"
+      ],
+      "traits": [
+        "特",
+        "木之葉隱村"
+      ],
+      "dmg": 3,
+      "pow": 6,
+      "hp": 6,
+      "text": "【效果未收錄】官方宣傳卡圖未提供可辨識的效果文，本測試版作為無效果角色使用。",
+      "image": "cards/P-004.webp"
+    }
+  ]
+}

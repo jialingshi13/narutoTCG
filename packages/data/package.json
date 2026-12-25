@@ -1,0 +1,11 @@
+{
+  "name": "@naruto/data",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./cards.json",
+  "exports": {
+    ".": "./cards.json",
+    "./cards.json": "./cards.json"
+  }
+}

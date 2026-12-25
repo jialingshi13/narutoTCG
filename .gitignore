@@ -1,0 +1,8 @@
+node_modules
+dist
+tmp
+apps/desktop/src-tauri/target
+apps/desktop/src-tauri/gen
+*.log
+NarutoCardGameSim-Setup.exe
+__pycache__
