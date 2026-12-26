@@ -25,7 +25,10 @@ import { loadLibrary, saveLibrary, type DeckLibrary } from "./deckStore";
 import { isTauri, lanDisconnect, lanHostStart, lanJoin, lanLocalIp, lanSend, onLanMessage, onLanStatus } from "./lan";
 import {
   CARD_BACKS,
+  ENTRY_BACKGROUNDS,
   PLAYMATS,
+  entryBgUrl,
+  entryBlurPx,
   loadSkins,
   readImageFile,
   saveSkins,
@@ -87,6 +90,10 @@ export function App() {
   const [guestView, setGuestView] = useState<Snapshot | null>(null);
   const [tick, setTick] = useState(0);
   const [skins, setSkins] = useState<SkinSettings>(() => loadSkins());
+  const [entryRatio, setEntryRatio] = useState("1024 / 518");
+  const entrySrc = entryBgUrl(skins);
+  const entryHasImage = Boolean(entrySrc);
+  const entryBlur = entryBlurPx(skins);
   const [lookReturn, setLookReturn] = useState<Screen>("menu");
   const [zoom, setZoom] = useState<ZoomCard | null>(null);
   const desktop = isTauri();
@@ -315,7 +322,7 @@ export function App() {
   }, [duel, guestView, mode, tick]);
 
   return (
-    <div className={screen === "battle" ? "app battleApp" : screen === "menu" ? "app entryApp" : "app"}>
+    <div className={screen === "battle" ? "app battleApp" : screen === "menu" ? `app entryApp${entryHasImage ? " entryHasImage" : " entrySolid"}` : "app"}>
       {screen !== "battle" && (
         <header>
           <div className="brandRow">
@@ -335,8 +342,28 @@ export function App() {
 
       {screen === "menu" && (
         <div className="entryStage">
-          <div className="entryBackdrop" aria-hidden="true">
-            <img src={assetUrl("ui/entry.jpg")} alt="" />
+          <div
+            className={entryHasImage ? `entryBackdrop${entryBlur <= 0 ? " sharp" : ""}` : "entryBackdrop solid"}
+            aria-hidden="true"
+            style={{
+              ["--entry-image" as string]: entryHasImage ? `url("${entrySrc}")` : "none",
+              ["--entry-ratio" as string]: entryRatio,
+              ["--entry-blur" as string]: `${entryBlur}px`,
+              ["--entry-fill-blur" as string]: `${Math.round(entryBlur * 4.5 * 10) / 10}px`
+            }}
+          >
+            {entryHasImage && (
+              <img
+                src={entrySrc}
+                alt=""
+                onLoad={(e) => {
+                  const img = e.currentTarget;
+                  if (img.naturalWidth && img.naturalHeight) {
+                    setEntryRatio(`${img.naturalWidth} / ${img.naturalHeight}`);
+                  }
+                }}
+              />
+            )}
           </div>
           <section className="sheet menuGrid">
             <h2>{t(locale, "match")}</h2>
@@ -447,6 +474,48 @@ export function App() {
           <button onClick={() => setScreen(lookReturn === "look" ? "menu" : lookReturn)}>{t(locale, "back")}</button>
           <h2>{t(locale, "lookTitle")}</h2>
           <AudioPanel />
+          <h3>{t(locale, "entryBg")}</h3>
+          <div className="skinGrid">
+            {ENTRY_BACKGROUNDS.map((item) => (
+              <button
+                key={item.id}
+                className={skins.entryBg === item.id ? "skinPick entryPick selected" : "skinPick entryPick"}
+                onClick={() => updateSkins({ ...skins, entryBg: item.id })}
+              >
+                {item.src ? <img src={item.src} alt={t(locale, item.titleKey)} /> : <div className="entrySolidSwatch" />}
+                <span>{t(locale, item.titleKey)}</span>
+              </button>
+            ))}
+          </div>
+          <label className="audioRow">
+            <span>{t(locale, "entryBlur")}</span>
+            <input
+              type="range"
+              min={0}
+              max={100}
+              value={skins.entryBlur}
+              onChange={(e) => updateSkins({ ...skins, entryBlur: Number(e.target.value) })}
+            />
+            <em>{skins.entryBlur}</em>
+          </label>
+          <label>{t(locale, "uploadEntryBg")}
+            <input
+              type="file"
+              accept="image/*"
+              onChange={async (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                const customEntryBg = await readImageFile(file);
+                updateSkins({ ...skins, entryBg: "custom", customEntryBg });
+              }}
+            />
+          </label>
+          {skins.customEntryBg && (
+            <button className={skins.entryBg === "custom" ? "skinPick entryPick selected" : "skinPick entryPick"} onClick={() => updateSkins({ ...skins, entryBg: "custom" })}>
+              <img src={skins.customEntryBg} alt={t(locale, "customEntryBg")} />
+              <span>{t(locale, "useCustomEntryBg")}</span>
+            </button>
+          )}
           <h3>{t(locale, "playmat")}</h3>
           <div className="skinGrid">
             {PLAYMATS.filter((item) => item.id !== "custom").map((item) => (

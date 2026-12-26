@@ -28,7 +28,10 @@ body { font-family: var(--sans); }
 h1, h2, h3 { font-family: var(--serif); font-weight: 800; letter-spacing: 0.04em; }
 
 .app { min-height: 100vh; background: transparent; }
-body:has(.entryApp) {
+body:has(.entryApp.entrySolid) {
+  background: #fff6df;
+}
+body:has(.entryApp.entryHasImage) {
   background: #1a0908;
 }
 .app.entryApp {
@@ -55,14 +58,20 @@ body:has(.entryApp) {
   pointer-events: none;
   background: #1a0908;
 }
+.entryBackdrop.solid {
+  background:
+    linear-gradient(145deg, #fffdf6 0%, #fff6df 46%, #ffb15a 46%, #ff7a18 100%);
+}
 .entryBackdrop::before {
   content: "";
   position: absolute;
   inset: -40px;
-  background: url("/ui/entry.jpg") center / cover no-repeat;
-  filter: blur(18px);
+  background: var(--entry-image) center / cover no-repeat;
+  filter: blur(var(--entry-fill-blur, 18px));
   transform: scale(1.08);
 }
+.entryBackdrop.solid::before,
+.entryBackdrop.sharp::before { display: none; }
 .entryBackdrop img {
   position: relative;
   z-index: 1;
@@ -71,12 +80,17 @@ body:has(.entryApp) {
   height: 100%;
   object-fit: contain;
   object-position: center;
-  filter: blur(4px);
+  filter: blur(var(--entry-blur, 4px));
 }
 .app.entryApp header {
   position: relative;
   z-index: 1;
   background: linear-gradient(rgba(255, 246, 223, 0.38), rgba(255, 246, 223, 0.58));
+}
+.app.entryApp.entrySolid header {
+  background:
+    linear-gradient(rgba(255, 246, 223, 0.55), rgba(255, 246, 223, 0.78)),
+    url("/ui/header.jpg") center / cover no-repeat;
 }
 .app.entryApp .menuGrid {
   position: relative;
@@ -91,7 +105,13 @@ body:has(.entryApp) {
     position: relative;
     inset: auto;
     width: 100%;
-    aspect-ratio: 1024 / 518;
+    aspect-ratio: var(--entry-ratio, 1024 / 518);
+    height: auto;
+  }
+  .entryBackdrop.solid {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
     height: auto;
   }
 }
@@ -998,6 +1018,13 @@ label { display: flex; gap: 8px; align-items: center; margin: 10px 0; }
   background: none;
 }
 .skinPick img, .classicSwatch { width: 100%; height: 96px; object-fit: cover; background: #efeae2; }
+.skinPick.entryPick img { object-fit: contain; background: #1a0908; }
+.entrySolidSwatch {
+  width: 100%;
+  height: 96px;
+  background: linear-gradient(145deg, #fffdf6 0%, #fff6df 46%, #ffb15a 46%, #ff7a18 100%);
+  border: 2px solid var(--ink);
+}
 .skinGrid.backs .skinPick img { height: 140px; object-fit: contain; background: transparent; }
 .skinPick.selected span { color: var(--seal); border-bottom: 2px solid var(--seal); align-self: flex-start; }
 
