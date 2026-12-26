@@ -315,7 +315,7 @@ export function App() {
   }, [duel, guestView, mode, tick]);
 
   return (
-    <div className={screen === "battle" ? "app battleApp" : "app"}>
+    <div className={screen === "battle" ? "app battleApp" : screen === "menu" ? "app entryApp" : "app"}>
       {screen !== "battle" && (
         <header>
           <div className="brandRow">
@@ -334,25 +334,30 @@ export function App() {
       )}
 
       {screen === "menu" && (
-        <section className="sheet menuGrid">
-          <h2>{t(locale, "match")}</h2>
-          <label>{t(locale, "myDeck")}
-            <select value={myDeck ? deckId(myDeck) : ""} onChange={(e) => setMyDeckId(e.target.value)}>
-              {decks.map((deck) => (
-                <option key={deckId(deck)} value={deckId(deck)}>
-                  {deckLabel(deck)}（{t(locale, "cardsCount", { n: deck.cards.reduce((s, c) => s + c.count, 0) })}）
-                </option>
-              ))}
-            </select>
-          </label>
-          <div className="menuActions">
-            <button className="primary" onClick={() => setScreen("ai")}>{t(locale, "vsAi")}</button>
-            <button className="primary" onClick={startHost} disabled={!desktop}>{t(locale, "hostRoom")}</button>
-            <button className="primary" onClick={() => setScreen("join")} disabled={!desktop}>{t(locale, "joinRoom")}</button>
-            <button onClick={() => setScreen("deck")}>{t(locale, "deckEditor")}</button>
+        <div className="entryStage">
+          <div className="entryBackdrop" aria-hidden="true">
+            <img src={assetUrl("ui/entry.jpg")} alt="" />
           </div>
-          {status && <p>{status}</p>}
-        </section>
+          <section className="sheet menuGrid">
+            <h2>{t(locale, "match")}</h2>
+            <label>{t(locale, "myDeck")}
+              <select value={myDeck ? deckId(myDeck) : ""} onChange={(e) => setMyDeckId(e.target.value)}>
+                {decks.map((deck) => (
+                  <option key={deckId(deck)} value={deckId(deck)}>
+                    {deckLabel(deck)}（{t(locale, "cardsCount", { n: deck.cards.reduce((s, c) => s + c.count, 0) })}）
+                  </option>
+                ))}
+              </select>
+            </label>
+            <div className="menuActions">
+              <button className="primary" onClick={() => setScreen("ai")}>{t(locale, "vsAi")}</button>
+              <button className="primary" onClick={startHost} disabled={!desktop}>{t(locale, "hostRoom")}</button>
+              <button className="primary" onClick={() => setScreen("join")} disabled={!desktop}>{t(locale, "joinRoom")}</button>
+              <button onClick={() => setScreen("deck")}>{t(locale, "deckEditor")}</button>
+            </div>
+            {status && <p>{status}</p>}
+          </section>
+        </div>
       )}
 
       {screen === "ai" && (
