@@ -862,6 +862,63 @@ label { display: flex; gap: 8px; align-items: center; margin: 10px 0; }
 /* ------------------------------------------------------------------ skins page */
 
 .lookPanel { max-width: 980px; }
+.audioPanel {
+  margin: 0 0 18px;
+  padding: 12px 0 4px;
+  border-bottom: 3px solid var(--ink);
+}
+.audioRow {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr) 42px;
+  gap: 10px;
+  align-items: center;
+  margin: 10px 0;
+}
+.audioRow input[type="range"] {
+  width: 100%;
+  accent-color: var(--orange);
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+.audioRow em { font-style: normal; font-weight: 800; text-align: right; }
+.audioToggles { display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0 12px; }
+.audioHint { margin: 0 0 10px; color: var(--ink-soft); }
+.audioError { color: var(--seal); font-weight: 700; }
+.bgmAssign {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin: 12px 0;
+}
+.bgmAssign strong {
+  flex: 0 0 110px;
+}
+.bgmAssign select {
+  flex: 1 1 240px;
+  min-width: 0;
+}
+.bgmUpload {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fffdf6;
+  border: 2px solid var(--ink);
+  padding: 6px 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.bgmUpload input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+@media (max-width: 860px) {
+  .bgmAssign strong { flex-basis: 100%; }
+}
 .skinGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
 .skinGrid.backs { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
 .skinPick {

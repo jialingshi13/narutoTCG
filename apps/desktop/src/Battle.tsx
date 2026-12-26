@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   tryGetCard,
   type CardInstance,
@@ -12,6 +12,7 @@ import { assetUrl } from "./assets";
 import { HoverDetail, type CardBackKind } from "./CardDetail";
 import { CardMenu, actionIid, entriesFor, type MenuEntry } from "./CardMenu";
 import { CardZoom, type ZoomCard } from "./CardZoom";
+import { playSfx, sfxForAction, sfxForLog } from "./audio";
 import { setHoverTarget } from "./hoverBus";
 import { cardName, localizeActionLabel, localizeLog, localizeName, localizePrompt, t, useLocale } from "./i18n";
 import { backUrlFor, playmatUrl, type SkinSettings } from "./skins";
@@ -56,6 +57,8 @@ export function Battle({
   const [logOpen, setLogOpen] = useState(false);
   const [shake, setShake] = useState<string | null>(null);
   const [flash, setFlash] = useState<string | null>(null);
+  const lastLog = useRef(0);
+  const lastWinner = useRef<number | null>(null);
 
   const opponent: PlayerId = viewer === 0 ? 1 : 0;
   const actor: PlayerId = view.pending?.player ?? (view.attack ? view.attack.cutInPlayer : view.turnPlayer);
@@ -85,6 +88,19 @@ export function Battle({
     setMenu(null);
     setHoverTarget(null);
   }, [view.turn, view.phase, view.attack?.attackerIid, view.pending?.player]);
+
+  useEffect(() => {
+    const latest = view.messages[view.messages.length - 1];
+    if (!latest || latest.t <= lastLog.current) return;
+    lastLog.current = latest.t;
+    if (latest.type !== "win") sfxForLog(latest.type, latest.text);
+  }, [view.messages]);
+
+  useEffect(() => {
+    if (view.winner === null || lastWinner.current === view.winner) return;
+    lastWinner.current = view.winner;
+    playSfx(view.winner === viewer ? "win" : "lose");
+  }, [view.winner, viewer]);
 
   const attackActions = useMemo(
     () =>
@@ -121,6 +137,7 @@ export function Battle({
   function run(action: PlayerAction) {
     setAttacker(null);
     setMenu(null);
+    sfxForAction(action.type);
     onRespond({ type: "action", action });
   }
 
@@ -687,7 +704,10 @@ function CardFace({
       data-iid={card.iid}
       className={classes}
       onPointerEnter={(e) => {
-        if (e.pointerType === "mouse" || e.pointerType === "pen") onHover?.(e.currentTarget);
+        if (e.pointerType === "mouse" || e.pointerType === "pen") {
+          playSfx("hover");
+          onHover?.(e.currentTarget);
+        }
       }}
       onPointerLeave={() => onHover?.(null)}
       {...press}

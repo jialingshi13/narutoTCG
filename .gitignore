@@ -6,3 +6,6 @@ apps/desktop/src-tauri/gen
 *.log
 NarutoCardGameSim-Setup.exe
 __pycache__
+
+.vercel
+.env*

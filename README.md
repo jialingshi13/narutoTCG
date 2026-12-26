@@ -4,7 +4,7 @@
 
 卡表與卡圖來自 [rugiacreation.com](https://rugiacreation.com/naruto/search?Name=HK)。介面提供繁體中文、簡體中文與英語；卡名採用通行譯名（例如漩渦鳴人 / 漩涡鸣人 / Naruto Uzumaki），引擎內部仍以原始卡表鍵值運算。卡名與卡圖版權屬 BANDAI CO.,LTD.
 
-目前只提供人機對戰與內網聯機。主選單「外觀」可更換官方桌墊、卡背，或上傳自訂圖片。桌墊與卡背圖取自 NARUTO CARD GAME 官網與 BANDAI CARD GAMES Fest 商品圖，版權屬原權利人。
+目前只提供人機對戰與內網聯機。主選單「外觀」可更換官方桌墊、卡背，或上傳自訂圖片，並調節背景音樂與音效音量。入場／選單、組卡與對戰可分別指定曲目，也可上傳自訂音檔。桌墊與卡背圖取自 NARUTO CARD GAME 官網與 BANDAI CARD GAMES Fest 商品圖，版權屬原權利人。背景音樂版權屬原權利人。
 
 ## 開發
 

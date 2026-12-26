@@ -13,6 +13,8 @@ import {
   type PlayerId
 } from "@naruto/core";
 import { assetUrl } from "./assets";
+import { AudioPanel } from "./AudioPanel";
+import { initBgmLibrary, playSfx, setBgmScene, unlockAudio } from "./audio";
 import { Battle } from "./Battle";
 import { CardZoom, type ZoomCard } from "./CardZoom";
 import { DeckBuilder } from "./DeckBuilder";
@@ -122,6 +124,31 @@ export function App() {
       return next;
     });
   }
+
+  useEffect(() => {
+    void initBgmLibrary();
+    const unlock = () => {
+      void unlockAudio();
+    };
+    const onClick = (event: MouseEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("button, .cardTile, .dbPoolCard, .skinPick")) playSfx("click");
+    };
+    window.addEventListener("pointerdown", unlock);
+    window.addEventListener("click", onClick);
+    return () => {
+      window.removeEventListener("pointerdown", unlock);
+      window.removeEventListener("click", onClick);
+    };
+  }, []);
+
+  useEffect(() => {
+    const fromBattle = screen === "look" && lookReturn === "battle";
+    const fromDeck = screen === "look" && lookReturn === "deck";
+    if (screen === "battle" || fromBattle) setBgmScene("battle");
+    else if (screen === "deck" || fromDeck) setBgmScene("deck");
+    else setBgmScene("menu");
+  }, [screen, lookReturn]);
 
   useEffect(() => {
     if (!isTauri()) return;
@@ -414,6 +441,7 @@ export function App() {
         <section className="sheet lookPanel">
           <button onClick={() => setScreen(lookReturn === "look" ? "menu" : lookReturn)}>{t(locale, "back")}</button>
           <h2>{t(locale, "lookTitle")}</h2>
+          <AudioPanel />
           <h3>{t(locale, "playmat")}</h3>
           <div className="skinGrid">
             {PLAYMATS.filter((item) => item.id !== "custom").map((item) => (

@@ -14,7 +14,7 @@ export default defineConfig({
     strictPort: true,
     host: true,
     watch: {
-      ignored: ["**/src-tauri/**"]
+      ignored: ["**/src-tauri/**", "**/public/audio/**"]
     }
   },
   build: {
